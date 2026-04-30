@@ -1,56 +1,88 @@
 # 🔄 Miumiu 重生指南
 
 > **仓库:** `git@github.com:ninahong23/miumiu-bot.git`  
+> **仓库可见性:** Private  
 > **OpenClaw 版本:** 2026.3.1  
 > **最后更新:** 2026-04-30
 
 ---
 
-## 目标
+## 核心原则
 
-用以下两样东西，在新主机上完整复活 Miumiu：
+**只需要两样东西就能重生：**
+1. GitHub 仓库地址（`git@github.com:ninahong23/miumiu-bot.git`）
+2. 这份 HANDOFF.md
 
-1. **GitHub 仓库地址** — 包含灵魂、记忆、技能、配置
-2. **本 HANDOFF.md** — 一步步告诉你怎么做
-
----
-
-## 前置条件
-
-- 新主机：Ubuntu 24.04 或 macOS
-- 能访问 GitHub（SSH）
-- 能从旧主机 rsync/scp 文件
+仓库里包含了 Miumiu 的**全部灵魂、记忆、技能和配置**。
+唯一的例外是设备身份文件（私钥），需要从旧主机单独复制。
 
 ---
 
-## 第一步：安装基础环境
+## 文件分类（三种来源）
 
-### Ubuntu 24.04
+Miumiu 重生需要的所有文件来自**三个渠道**，搞清楚这个就清楚了：
+
+### 渠道 A：从 GitHub 仓库获取（git clone）
+
+仓库是 **Private**，所以所有敏感配置都安全地存在里面。
+
+| 仓库路径 | 复制到新主机的位置 | 说明 |
+|---|---|---|
+| `config/openclaw.json` | `~/.openclaw/openclaw.json` | **核心配置** — 所有 API 密钥、飞书凭证、模型配置 |
+| `config/jobs.json` | `~/.openclaw/cron/jobs.json` | 定时任务 |
+| `config/openclaw-gateway.service` | `~/.config/systemd/user/` | systemd 服务 |
+| 其余所有文件 | `~/.openclaw/workspace/` | 灵魂、记忆、技能、文档 |
+
+**为什么 config 能放在仓库里？** 因为仓库是 Private，只有你能访问。API 密钥、飞书 App Secret、Gateway Token 全部存在 `config/openclaw.json` 里，git clone 后就自动恢复了。
+
+### 渠道 B：从旧主机 rsync（不在仓库中）
+
+这些文件包含**设备身份私钥**，不能也不应该放进 Git。
+
+| 旧主机路径 | 新主机路径 | 说明 | 丢失后果 |
+|---|---|---|---|
+| `~/.openclaw/identity/` | `~/.openclaw/identity/` | 设备私钥 + 操作令牌 | 🔴 飞书渠道需重新配置 |
+| `~/.openclaw/devices/` | `~/.openclaw/devices/` | 已配对设备 | 🟡 需重新配对 |
+| `~/.openclaw/memory/main.sqlite` | `~/.openclaw/memory/` | 内部记忆数据库 | 🟢 只是"失忆" |
+| `~/.openclaw/media/` | `~/.openclaw/media/` | 接收的媒体 | 🟢 可忽略 |
+
+### 渠道 C：在新主机上重新安装
+
+| 项目 | 说明 |
+|---|---|
+| Node.js 22.x | 运行环境 |
+| Google Chrome | 浏览器工具依赖 |
+| npm 全局包 | openclaw、飞书插件、puppeteer 等 |
+
+---
+
+## 重生步骤
+
+### 第一步：安装基础环境
+
+#### Ubuntu 24.04
 
 ```bash
 # Node.js 22
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
-# Chrome（浏览器工具依赖）
+# Chrome
 wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
 echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
 sudo apt-get update && sudo apt-get install -y google-chrome-stable
 
-# 其他
 sudo apt-get install -y git python3
 ```
 
-### macOS
+#### macOS
 
 ```bash
 brew install node@22 git python3
 brew install --cask google-chrome   # 可选
 ```
 
----
-
-## 第二步：安装 OpenClaw 和全局依赖
+### 第二步：安装 OpenClaw 和全局依赖
 
 ```bash
 mkdir -p ~/.npm-global
@@ -65,84 +97,73 @@ npm i -g markdown-pdf@11.0.0
 npm i -g markdown-it@14.1.1
 ```
 
----
-
-## 第三步：克隆仓库
+### 第三步：克隆仓库
 
 ```bash
-# 配置 SSH（如果新主机还没有 key）
+# 生成 SSH key（如果新主机还没有）
 ssh-keygen -t ed25519 -C "openclaw@new-host"
 cat ~/.ssh/id_ed25519.pub   # → 加到 GitHub Deploy Keys
 
-# 创建目录并克隆
+# 克隆
 mkdir -p ~/.openclaw
 git clone git@github.com:ninahong23/miumiu-bot.git ~/.openclaw/workspace
 ```
 
----
+克隆完成后，`~/.openclaw/workspace/` 里就有了一切：灵魂、记忆、技能、**以及配置**。
 
-## 第四步：恢复配置（私有 config 处理）
+### 第四步：恢复配置
 
-所有私有配置都在仓库的 `config/` 目录下（因为仓库是 Private，所以安全存放）。
+这一步就是把仓库里的 config 文件复制到正确的位置：
 
 ```bash
-# 创建必要目录
 mkdir -p ~/.openclaw/cron
 mkdir -p ~/.config/systemd/user
 
-# 复制配置文件到正确位置
+# 核心配置（包含所有 API 密钥和飞书凭证）
 cp ~/.openclaw/workspace/config/openclaw.json ~/.openclaw/
+
+# 定时任务
 cp ~/.openclaw/workspace/config/jobs.json ~/.openclaw/cron/
+
+# systemd 服务
 cp ~/.openclaw/workspace/config/openclaw-gateway.service ~/.config/systemd/user/
 
 # 安装 workspace 依赖
 cd ~/.openclaw/workspace && npm install
 ```
 
-### ⚠️ 如果新主机用户名不同
+**就这样，所有 API 密钥、飞书 App ID/Secret、Gateway Token 全部恢复了。**
+因为仓库是 Private，所以这些敏感信息存放在仓库里是安全的。
 
-旧主机用户名是 `ecs-user`。如果新主机用户名不同（比如 `ubuntu`），需要替换路径：
+### 第五步：处理用户名差异（如果适用）
+
+旧主机用户名是 `ecs-user`。如果新主机用户名不同：
 
 ```bash
-# 查看当前用户名
-whoami
+whoami   # 查看新主机用户名
 
-# 替换 openclaw.json 中的路径
+# 替换 openclaw.json 中的绝对路径
 sed -i 's|/home/ecs-user/|/home/新用户名/|g' ~/.openclaw/openclaw.json
 
 # 替换 systemd service 中的路径
 sed -i 's|/home/ecs-user/|/home/新用户名/|g' ~/.config/systemd/user/openclaw-gateway.service
 ```
 
-### config/ 里有什么？
-
-| 文件 | 内容 |
-|---|---|
-| `config/openclaw.json` | **核心配置** — 所有 API 密钥（EasyClaw、阿里云百炼、Perplexity）、飞书 App ID/Secret、Gateway Token、模型配置、频道配置 |
-| `config/jobs.json` | 定时任务 — 每天 9:00 更新飞书群成员缓存 |
-| `config/openclaw-gateway.service` | systemd 服务文件 — Gateway 自启动 |
-
----
-
-## 第五步：手动迁移（从旧主机）
-
-以下文件**不在 Git 仓库中**，必须从旧主机复制：
+### 第六步：从旧主机复制设备身份
 
 ```bash
-# 在新主机上执行（替换旧主机 IP）
+# 在新主机上执行，替换旧主机 IP
 rsync -avz ecs-user@旧主机IP:~/.openclaw/identity/ ~/.openclaw/identity/
 rsync -avz ecs-user@旧主机IP:~/.openclaw/devices/ ~/.openclaw/devices/
 rsync -avz ecs-user@旧主机IP:~/.openclaw/memory/main.sqlite ~/.openclaw/memory/
 rsync -avz ecs-user@旧主机IP:~/.openclaw/media/ ~/.openclaw/media/
 ```
 
-> ⚠️ **`identity/` 是设备身份证**（包含私钥），丢失后飞书渠道需要重新配置应用凭证。如果旧主机已不可用，运行 `openclaw wizard onboard` 重新初始化。
+> ⚠️ `identity/` 是设备身份证。如果旧主机已不可用，运行 `openclaw wizard onboard` 重新初始化，飞书应用需更新 webhook URL。
 
----
+### 第七步：启动
 
-## 第六步：启动
-
-### Ubuntu (systemd)
+#### Ubuntu
 
 ```bash
 systemctl --user daemon-reload
@@ -150,23 +171,20 @@ systemctl --user enable --now openclaw-gateway
 systemctl --user status openclaw-gateway
 ```
 
-### macOS
+#### macOS
 
 ```bash
 openclaw gateway start
 ```
 
----
-
-## 第七步：验证
+### 第八步：验证
 
 - [ ] `openclaw gateway status` 显示运行中
 - [ ] 飞书发消息能正常回复
 - [ ] 模型调用正常（发送任意消息测试）
-- [ ] `memory/` 目录可写（新对话会创建新的 memory/YYYY-MM-DD.md）
-- [ ] 技能可用（发送 "SWOT分析 XXX" 测试 thinking-frameworks）
+- [ ] `memory/` 目录可写
+- [ ] 技能可用（发送 "SWOT分析 XXX" 测试）
 - [ ] 第二天 9:00 定时任务正常触发
-- [ ] 浏览器工具可用（可选，发送含链接的消息测试）
 
 ---
 
@@ -187,34 +205,21 @@ openclaw gateway start
 
 ---
 
-## 文件清单
+## config/openclaw.json 包含的敏感信息清单
 
-### 在仓库中（git clone 恢复）
+| 信息 | 配置路径 | 用途 |
+|---|---|---|
+| EasyClaw API Key | `models.providers.deepv-easyclaw.apiKey` | Claude/GPT/Gemini/Kimi 模型推理 |
+| 阿里云百炼 API Key | `models.providers.bailian.apiKey` | Qwen/GLM/MiniMax 模型推理 |
+| 飞书 App ID | `channels.feishu.appId` | 飞书渠道连接 |
+| 飞书 App Secret | `channels.feishu.appSecret` | 飞书渠道认证 |
+| Perplexity API Key | `tools.web.search.perplexity.apiKey` | 网络搜索 |
+| Gateway Token | `gateway.auth.token` | Gateway 认证 |
+| 所有模型别名和配置 | `models.providers.*` | 模型路由 |
+| 会话重置策略 | `session.*` | 每日 4:00 重置群聊 |
 
-- `SOUL.md` — 人格与行为准则
-- `AGENTS.md` — 启动协议与工作规范
-- `IDENTITY.md` — 身份信息
-- `USER.md` — 用户画像
-- `TOOLS.md` — 工具与技能索引
-- `HEARTBEAT.md` — 周期性检查
-- `memory/` — 12 份记忆日志
-- `skills/` — 6 个自定义技能
-- `config/openclaw.json` — 核心配置（含所有密钥）
-- `config/jobs.json` — 定时任务
-- `config/openclaw-gateway.service` — systemd 服务
-- `patches/` — 部署脚本
-- 项目文档、PDF、工具脚本
-
-### 需手动迁移（rsync）
-
-- `~/.openclaw/identity/` — 设备私钥 + 操作令牌
-- `~/.openclaw/devices/` — 已配对设备
-- `~/.openclaw/memory/main.sqlite` — 内部记忆数据库
-- `~/.openclaw/media/` — 接收的媒体文件
-
-### 需重新安装
-
-- Node.js 22、Chrome、npm 全局包
+**存放位置：** `config/openclaw.json`（仓库 Private，安全）  
+**恢复方式：** `cp config/openclaw.json ~/.openclaw/`（一步到位）
 
 ---
 
