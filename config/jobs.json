@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "36c54b1a-6dc4-4ab3-b4b9-61769576072b",
+      "agentId": "main",
+      "name": "群成员缓存更新（每天早上9点）",
+      "enabled": true,
+      "createdAtMs": 1770980585000,
+      "updatedAtMs": 1777511204104,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "agentTurn",
+        "text": "exec: python3 /home/ecs-user/.openclaw/workspace/skills/feishu-chat-reader/scripts/update_group_cache_cron.py"
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "state": {
+        "nextRunAtMs": 1777597200000,
+        "lastRunAtMs": 1777510800002,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 404102,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    }
+  ]
+}

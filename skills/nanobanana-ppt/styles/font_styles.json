@@ -1,0 +1,89 @@
+{
+  "font_style_examples": {
+    "书法风格": {
+      "chinese": "书法 shufa ink brush calligraphy, thick marker strokes, traditional Chinese brush writing",
+      "description": "中文书法风格，毛笔笔触，适合文化、艺术主题"
+    },
+    "手写风格": {
+      "chinese": "手写 handwritten casual marker style, natural flow, personal touch",
+      "description": "手写马克笔风格，自然随性，适合创意、亲切主题"
+    },
+    "圆润可爱": {
+      "chinese": "rounded cute bubbly font, playful soft edges, kawaii style",
+      "description": "圆润卡通字体，可爱有趣，适合儿童、趣味主题"
+    },
+    "商务正式": {
+      "chinese": "formal business professional serif font, clean structured, corporate",
+      "description": "正式商务字体，清晰专业，适合企业、汇报主题"
+    },
+    "未来科技": {
+      "chinese": "futuristic tech font, geometric sans-serif, digital display, cyberpunk",
+      "description": "未来科技字体，几何感强，适合科技、数字主题"
+    },
+    "赛博朋克": {
+      "chinese": "cyberpunk neon glow font, digital matrix display, holographic effect",
+      "description": "赛博朋克霓虹字体，数字矩阵，适合前卫、科幻主题"
+    },
+    "复古怀旧": {
+      "chinese": "vintage retro font, nostalgic classic typography, 1980s style",
+      "description": "复古怀旧字体，经典排版，适合历史、回顾主题"
+    },
+    "优雅精致": {
+      "chinese": "elegant sophisticated font, refined graceful letterforms, luxury",
+      "description": "优雅精致字体，精美优雅，适合高端、品牌主题"
+    },
+    "粗体加粗": {
+      "chinese": "bold heavy font, thick strong letterforms, impactful",
+      "description": "粗体字体，强烈有力，适合标题、重点强调"
+    },
+    "细体纤细": {
+      "chinese": "thin light font, delicate slim letterforms, minimalist",
+      "description": "细体字体，纤细轻盈，适合极简、现代主题"
+    },
+    "涂鸦街头": {
+      "chinese": "graffiti street art font, urban spray paint style, hip-hop",
+      "description": "涂鸦街头字体，喷漆风格，适合街头、潮流主题"
+    },
+    "哥特式": {
+      "chinese": "gothic blackletter font, medieval calligraphy, dramatic",
+      "description": "哥特式字体，中世纪风格，适合神秘、庄重主题"
+    },
+    "像素风": {
+      "chinese": "pixel art font, 8-bit retro game style, blocky digital",
+      "description": "像素字体，8位游戏风格，适合游戏、怀旧主题"
+    },
+    "毛笔楷书": {
+      "chinese": "楷书 kaishu regular script, standard Chinese calligraphy, structured brush",
+      "description": "楷书风格，工整规范，适合正式、传统主题"
+    },
+    "草书行书": {
+      "chinese": "草书 caoshu cursive script, flowing artistic calligraphy, expressive",
+      "description": "草书行书风格，流畅艺术，适合艺术、个性主题"
+    }
+  },
+  "usage_instructions": {
+    "zh": "使用方法：在生成 PPT 时，通过 --font-style 参数指定字体风格描述。可以直接使用上面的示例，也可以自由描述你想要的字体风格。",
+    "en": "Usage: Specify font style via --font-style parameter when generating PPT. You can use the examples above or freely describe the font style you want.",
+    "examples": [
+      "python3 generate_ppt.py --plan slides_plan.json --style styles/gradient-glass.md --template-ref 2 --font-style \"书法 shufa ink brush calligraphy\"",
+      "python3 generate_ppt.py --plan slides_plan.json --style styles/gradient-glass.md --template-ref 5 --font-style \"futuristic tech font, geometric sans-serif\"",
+      "python3 generate_ppt.py --plan slides_plan.json --style styles/gradient-glass.md --template-ref 12 --font-style \"我想要粗体的未来科技感字体\""
+    ]
+  },
+  "tips": {
+    "zh": [
+      "中文和英文可以混合使用，AI 会理解你的意思",
+      "可以描述多个特征，用逗号分隔",
+      "参考上面的例子，但不必完全照搬",
+      "描述越具体，生成的字体风格越接近你的期望",
+      "如果不满意，可以尝试不同的描述方式"
+    ],
+    "en": [
+      "You can mix Chinese and English, AI will understand",
+      "Describe multiple characteristics, separated by commas",
+      "Refer to examples above, but feel free to customize",
+      "The more specific your description, the closer the result",
+      "If not satisfied, try different descriptions"
+    ]
+  }
+}

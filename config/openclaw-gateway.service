@@ -1,0 +1,24 @@
+[Unit]
+Description=OpenClaw Gateway (v2026.3.1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment=NODE_COMPILE_CACHE=/home/ecs-user/.cache/openclaw/node_compile_cache
+Environment=OPENCLAW_NO_RESPAWN=1
+ExecStart=/usr/bin/node /home/ecs-user/.npm-global/lib/node_modules/openclaw/dist/index.js gateway --port 18789
+Restart=always
+RestartSec=5
+KillMode=process
+Environment=HOME=/home/ecs-user
+Environment=TMPDIR=/tmp
+Environment=PATH=/home/ecs-user/.local/bin:/home/ecs-user/.npm-global/bin:/home/ecs-user/bin:/home/ecs-user/.volta/bin:/home/ecs-user/.asdf/shims:/home/ecs-user/.bun/bin:/home/ecs-user/.nvm/current/bin:/home/ecs-user/.fnm/current/bin:/home/ecs-user/.local/share/pnpm:/usr/local/bin:/usr/bin:/bin
+Environment=OPENCLAW_GATEWAY_PORT=18789
+Environment=OPENCLAW_GATEWAY_TOKEN=783668fd16966aa31a412b9b2dfe106f834f0cf942d0f028
+Environment=OPENCLAW_SYSTEMD_UNIT=openclaw-gateway.service
+Environment=OPENCLAW_SERVICE_MARKER=openclaw
+Environment=OPENCLAW_SERVICE_KIND=gateway
+Environment=OPENCLAW_SERVICE_VERSION=2026.3.1
+
+[Install]
+WantedBy=default.target

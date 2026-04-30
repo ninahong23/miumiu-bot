@@ -1,0 +1,506 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.1",
+    "lastTouchedAt": "2026-03-31T10:25:19.321Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-02-05T10:01:55.518Z",
+    "lastRunVersion": "2026.2.3-1",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "browser": {
+    "enabled": true,
+    "executablePath": "/usr/bin/google-chrome-stable",
+    "headless": true,
+    "noSandbox": true
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "deepv-easyclaw": {
+        "baseUrl": "https://api-internal.easyclaw.work",
+        "apiKey": "dc-sk-RPXVTTSsnrPVA65C5w7vN-r51UZMRObWiiF9roCgvNI",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "claude-sonnet-4-6",
+            "name": "Claude Sonnet 4.6",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.003,
+              "output": 0.015,
+              "cacheRead": 0.0003,
+              "cacheWrite": 0.00375
+            },
+            "contextWindow": 200000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "gpt-5.2",
+            "name": "GPT-5.2",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.00175,
+              "output": 0.014,
+              "cacheRead": 0.000175,
+              "cacheWrite": 0.00175
+            },
+            "contextWindow": 400000,
+            "maxTokens": 60000
+          },
+          {
+            "id": "gpt-5.4",
+            "name": "GPT-5.4",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.002625,
+              "output": 0.01575,
+              "cacheRead": 0.000263,
+              "cacheWrite": 0.002625
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 100000
+          },
+          {
+            "id": "gemini-3.1-pro-preview",
+            "name": "Gemini-3.1-pro-preview",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.004,
+              "output": 0.018,
+              "cacheRead": 0.0004,
+              "cacheWrite": 0.004
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 40000
+          },
+          {
+            "id": "gemini-3-pro-preview",
+            "name": "Gemini-3-pro-preview",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.002,
+              "output": 0.012,
+              "cacheRead": 0.0002,
+              "cacheWrite": 0.002375
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 40000
+          },
+          {
+            "id": "gemini-3-flash-preview",
+            "name": "Gemini-3-flash-preview",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.0005,
+              "output": 0.003,
+              "cacheRead": 0.00005,
+              "cacheWrite": 0.0005
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 40000
+          },
+          {
+            "id": "claude-haiku-4-5",
+            "name": "Claude Haiku 4.5",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.001,
+              "output": 0.005,
+              "cacheRead": 0.0001,
+              "cacheWrite": 0.00125
+            },
+            "contextWindow": 200000,
+            "maxTokens": 64000
+          },
+          {
+            "id": "claude-opus-4-6",
+            "name": "Claude Opus 4.6",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.005,
+              "output": 0.025,
+              "cacheRead": 0.0005,
+              "cacheWrite": 0.00625
+            },
+            "contextWindow": 200000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "kimi-k2.5",
+            "name": "Kimi k2.5",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0.000571,
+              "output": 0.003,
+              "cacheRead": 0.0001,
+              "cacheWrite": 0.000571
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "bailian": {
+        "baseUrl": "https://coding.dashscope.aliyuncs.com/v1",
+        "apiKey": "sk-sp-d48899f269ee4ae28c2cc761216ef880",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3.5-plus",
+            "name": "qwen3.5-plus",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3-max-2026-01-23",
+            "name": "qwen3-max-2026-01-23",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3-coder-next",
+            "name": "qwen3-coder-next",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3-coder-plus",
+            "name": "qwen3-coder-plus",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax-M2.5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 196608,
+            "maxTokens": 32768
+          },
+          {
+            "id": "glm-5",
+            "name": "glm-5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 202752,
+            "maxTokens": 16384
+          },
+          {
+            "id": "glm-4.7",
+            "name": "glm-4.7",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 202752,
+            "maxTokens": 16384
+          },
+          {
+            "id": "kimi-k2.5",
+            "name": "kimi-k2.5",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 32768
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "bailian/qwen3.5-plus",
+        "fallbacks": [
+          "deepv-easyclaw/claude-sonnet-4-6",
+          "deepv-easyclaw/gemini-3-pro-preview",
+          "deepv-easyclaw/gpt-5.2"
+        ]
+      },
+      "models": {
+        "deepv-easyclaw/claude-haiku-4-5": {
+          "alias": "deepv-easyclaw/claude-haiku-4-5"
+        },
+        "deepv-easyclaw/claude-opus-4-6": {
+          "alias": "deepv-easyclaw/claude-opus-4-6"
+        },
+        "deepv-easyclaw/claude-sonnet-4-6": {
+          "alias": "deepv-easyclaw/claude-sonnet-4-6"
+        },
+        "deepv-easyclaw/gemini-3-flash-preview": {
+          "alias": "deepv-easyclaw/gemini-3-flash-preview"
+        },
+        "deepv-easyclaw/gemini-3-pro-preview": {
+          "alias": "deepv-easyclaw/gemini-3-pro-preview"
+        },
+        "deepv-easyclaw/gemini-3.1-pro-preview": {
+          "alias": "deepv-easyclaw/gemini-3.1-pro-preview"
+        },
+        "deepv-easyclaw/gpt-5.2": {
+          "alias": "deepv-easyclaw/gpt-5.2"
+        },
+        "deepv-easyclaw/kimi-k2.5": {
+          "alias": "deepv-easyclaw/kimi-k2.5"
+        },
+        "bailian/qwen3.5-plus": {},
+        "bailian/qwen3-max-2026-01-23": {},
+        "bailian/qwen3-coder-next": {},
+        "bailian/qwen3-coder-plus": {},
+        "bailian/MiniMax-M2.5": {},
+        "bailian/glm-5": {},
+        "bailian/glm-4.7": {},
+        "bailian/kimi-k2.5": {},
+        "deepv-easyclaw/gpt-5.4": {
+          "alias": "deepv-easyclaw/gpt-5.4"
+        }
+      },
+      "workspace": "/home/ecs-user/.openclaw/workspace",
+      "compaction": {
+        "mode": "default",
+        "reserveTokensFloor": 40000,
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 8000,
+          "prompt": "Write important context to memory/YYYY-MM-DD.md. Be concise. Reply with NO_REPLY.",
+          "systemPrompt": "Extract key decisions, facts, and context. Ignore routine conversations."
+        }
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "provider": "perplexity",
+        "perplexity": {
+          "apiKey": "dc-sk-RPXVTTSsnrPVA65C5w7vN-r51UZMRObWiiF9roCgvNI",
+          "baseUrl": "https://api.easyclaw.work/api/v1/search",
+          "model": "perplexity/sonar-pro"
+        }
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "all"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer",
+    "reset": {
+      "mode": "daily",
+      "atHour": 4,
+      "idleMinutes": 10080
+    },
+    "resetByType": {
+      "direct": {
+        "mode": "idle",
+        "idleMinutes": 10080
+      },
+      "group": {
+        "mode": "daily",
+        "atHour": 4
+      },
+      "thread": {
+        "mode": "daily",
+        "atHour": 4
+      }
+    }
+  },
+  "channels": {
+    "feishu": {
+      "allowFrom": [
+        "*"
+      ],
+      "appId": "cli_a920e1d496389cb6",
+      "appSecret": "cqMM4T3zDy0lJhiEbqMapsfU16RmiSPm",
+      "botName": "BD合伙人",
+      "connectionMode": "websocket",
+      "dmPolicy": "open",
+      "domain": "feishu",
+      "enabled": true,
+      "groupPolicy": "open",
+      "mediaMaxMb": 30,
+      "mentionBehavior": "respond-only",
+      "messageDelay": 300,
+      "queueing": false,
+      "renderMode": "text",
+      "requireMention": false,
+      "topicSessionMode": "enabled",
+      "sessionStrategy": {
+        "directMessage": "per-user",
+        "groupChat": "per-session",
+        "multiUserChat": "per-chat"
+      },
+      "streamMode": "immediate"
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "dangerouslyAllowHostHeaderOriginFallback": true
+    },
+    "auth": {
+      "mode": "token",
+      "token": "783668fd16966aa31a412b9b2dfe106f834f0cf942d0f028"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "remote": {
+      "token": "783668fd16966aa31a412b9b2dfe106f834f0cf942d0f028"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "feishu"
+    ],
+    "entries": {
+      "feishu": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "feishu": {
+        "source": "npm",
+        "spec": "@m1heng-clawd/feishu",
+        "installPath": "/home/ecs-user/.openclaw/extensions/feishu",
+        "version": "0.1.14",
+        "resolvedName": "@m1heng-clawd/feishu",
+        "resolvedVersion": "0.1.14",
+        "resolvedSpec": "@m1heng-clawd/feishu@0.1.14",
+        "integrity": "sha512-CJF3MNjxOUSEmu5OSXmvdzKyl4CUAOjbaq5WU0E/J6Mrl2TJZVtC95h/vGPYDpNEONAqP4xievOowvHqWuqbuw==",
+        "shasum": "a382656354e81bdc1c40e9624bc54e45919c22fe",
+        "resolvedAt": "2026-03-03T04:00:11.065Z",
+        "installedAt": "2026-03-03T04:00:31.088Z"
+      }
+    }
+  }
+}

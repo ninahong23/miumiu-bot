@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Cache
+cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temp
+*.tmp
+*.swp
+*~
+
+# Patches nested git (handled separately)
+patches/.git/
